@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Panoramas - LinkedIn Ads</title>
+    <!-- 1. Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 2. Configuración de fuente (Inter) -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Clases personalizadas para los resultados */
+        .resultado-positivo {
+            color: #10B981; /* green-600 */
+        }
+        .resultado-negativo {
+            color: #EF4444; /* red-600 */
+        }
+        /* Animación sutil para las tarjetas de métricas */
+        .metric-card {
+            transition: all 0.2s ease-in-out;
+        }
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto bg-white shadow-2xl rounded-2xl overflow-hidden">
+        
+        <!-- Cabecera -->
+        <div class="p-6 bg-blue-800 text-white">
+            <h1 class="text-2xl md:text-3xl font-bold">Simulador de Panoramas: LinkedIn Ads</h1>
+            <p class="mt-1 text-blue-200">Proyecta el ROI de tus campañas de LinkedIn ajustando las métricas clave.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-0">
+            
+            <!-- Columna 1: Entradas (Inputs) -->
+            <div class="lg:col-span-1 p-6 md:p-8 bg-gray-50 border-r border-gray-200">
+                <h2 class="text-xl font-semibold text-gray-700 mb-6 flex items-center">
+                    <span class="text-2xl mr-3">⚙️</span>
+                    Panel de Control (Inputs)
+                </h2>
+
+                <!-- Costos de Campaña -->
+                <div class="mb-5">
+                    <label for="inversion" class="block text-sm font-medium text-gray-600 mb-1">Inversión en Campaña ($)</label>
+                    <input type="number" id="inversion" value="3525000" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <hr class="my-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Métricas del Embudo de Ads</h3>
+
+                <!-- Métricas de Ads -->
+                <div class="mb-5">
+                    <label for="cpm" class="block text-sm font-medium text-gray-600 mb-1">CPM (Costo por Mil Impresiones) ($)</label>
+                    <input type="number" id="cpm" value="20000" step="100" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-5">
+                    <div>
+                        <label for="ctr" class="block text-sm font-medium text-gray-600 mb-1">CTR (%)</label>
+                        <input type="number" id="ctr" value="0.8" step="0.01" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="tasaConvClickALead" class="block text-sm font-medium text-gray-600 mb-1">Conv. Click -> Lead (%)</label>
+                        <input type="number" id="tasaConvClickALead" value="5" step="0.1" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <hr class="my-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Métricas del Embudo de Ventas</h3>
+                
+                <!-- Métricas de Ventas -->
+                <div class="grid grid-cols-2 gap-4 mb-5">
+                    <div>
+                        <label for="tasaLeadALlamada" class="block text-sm font-medium text-gray-600 mb-1">Lead -> Llamada (%)</label>
+                        <input type="number" id="tasaLeadALlamada" value="20" step="0.1" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="tasaCierre" class="block text-sm font-medium text-gray-600 mb-1">Llamada -> Cliente (%)</label>
+                        <input type="number" id="tasaCierre" value="10" step="0.1" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <!-- Constantes del Negocio -->
+                <hr class="my-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Constantes del Negocio</h3>
+                <div class="mb-5">
+                    <label for="ingresoPorRegistro" class="block text-sm font-medium text-gray-600 mb-1">Ingreso por Registro Individual ($)</label>
+                    <input type="number" id="ingresoPorRegistro" value="235000" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <label class="block text-sm font-medium text-gray-600 mb-2">Mix de Registros por Cliente</label>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label for="mixRegistros1" class="block text-xs font-medium text-gray-500">1 Reg. (%)</label>
+                        <input type="number" id="mixRegistros1" value="70" step="1" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="mixRegistros2" class="block text-xs font-medium text-gray-500">2 Regs. (%)</label>
+                        <input type="number" id="mixRegistros2" value="20" step="1" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="mixRegistros3" class="block text-xs font-medium text-gray-500">3 Regs. (%)</label>
+                        <input type="number" id="mixRegistros3" value="10" step="1" class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div class="text-right mt-2 text-sm font-medium">
+                    Total: <span id="mixTotal" class="text-gray-600">100.0%</span>
+                </div>
+            </div>
+
+            <!-- Columna 2: Resultados (Cálculos) -->
+            <div class="lg:col-span-2 p-6 md:p-8">
+                <h2 class="text-xl font-semibold text-gray-700 mb-6 flex items-center">
+                    <span class="text-2xl mr-3">📊</span>
+                    Resultados del Panorama
+                </h2>
+
+                <!-- Resultados del Embudo -->
+                <div class="space-y-4 text-gray-800">
+                    <div class="flex justify-between items-center p-3 bg-gray-100 rounded-lg">
+                        <span class="font-medium">Impresiones Compradas:</span>
+                        <span id="resImpresiones" class="font-bold text-lg text-gray-900">0</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-100 rounded-lg">
+                        <span class="font-medium">Clics al Sitio Web:</span>
+                        <span id="resClics" class="font-bold text-lg text-gray-900">0</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-100 rounded-lg">
+                        <span class="font-medium">Leads Generados:</span>
+                        <span id="resLeadsGenerados" class="font-bold text-lg text-gray-900">0</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-100 rounded-lg">
+                        <span class="font-medium">Llamadas de Venta Agendadas:</span>
+                        <span id="resLlamadasAgendadas" class="font-bold text-lg text-gray-900">0</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-gray-100 rounded-lg">
+                        <span class="font-medium">Clientes Nuevos Cerrados:</span>
+                        <span id="resClientesNuevos" class="font-bold text-lg text-gray-900">0</span>
+                    </div>
+                    <div class="flex justify-between items-center p-3 bg-blue-50 border-l-4 border-blue-400 rounded-r-lg mt-2">
+                        <span class="font-medium text-blue-800">Ingreso Promedio (Calculado):</span>
+                        <span id="resIngresoPromedio" class="font-bold text-lg text-blue-900">$0</span>
+                    </div>
+                </div>
+                
+                <!-- MÉTRICAS DE CAMPAÑA (NUEVO) -->
+                <hr class="my-6 border-t-2 border-gray-200 border-dashed">
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Métricas de Campaña (Costos)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 bg-gray-100 rounded-lg metric-card">
+                        <span class="block text-sm font-medium text-gray-600">Costo por Clic (CPC)</span>
+                        <span id="resCPC" class="block text-2xl font-bold text-gray-900">$0</span>
+                    </div>
+                    <div class="p-4 bg-gray-100 rounded-lg metric-card">
+                        <span class="block text-sm font-medium text-gray-600">Costo por Lead (CPL)</span>
+                        <span id="resCPL" class="block text-2xl font-bold text-gray-900">$0</span>
+                    </div>
+                    <div class="p-4 bg-gray-100 rounded-lg metric-card">
+                        <span class="block text-sm font-medium text-gray-600">Costo de Adquisición (CAC)</span>
+                        <span id="resCAC" class="block text-2xl font-bold text-gray-900">$0</span>
+                    </div>
+                </div>
+
+
+                <!-- Resultados Financieros (El Resumen) -->
+                <hr class="my-6 border-t-2 border-gray-200 border-dashed">
+                <h3 class="text-lg font-semibold text-gray-700 mb-4">Resultados Financieros</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                     <div class="p-4 bg-gray-100 rounded-lg metric-card md:col-span-1">
+                        <span class="block text-sm font-medium text-gray-600">Ingresos Totales</span>
+                        <span id="resIngresosTotales" class="block text-3xl font-bold text-gray-900">$0</span>
+                    </div>
+                    <div class="p-4 bg-gray-100 rounded-lg metric-card md:col-span-2">
+                        <span class="block text-sm font-medium text-gray-600">Ganancia / Pérdida NETA</span>
+                        <span id="resGananciaNeta" class="block text-4xl font-bold resultado-positivo">$0</span>
+                    </div>
+                     <div class="p-4 bg-gray-100 rounded-lg metric-card md:col-span-3">
+                        <span class="block text-sm font-medium text-gray-600">Retorno de la Inversión (ROI)</span>
+                        <span id="resROI" class="block text-3xl font-bold resultado-positivo">0%</span>
+                    </div>
+                </div>
+
+                <!-- Punto de Equilibrio -->
+                <hr class="my-6 border-t-2 border-gray-200 border-dashed">
+                <div class="p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+                    <h4 class="font-semibold text-blue-800">Punto de Equilibrio de la Campaña</h4>
+                    <p class="text-blue-700">Necesitas cerrar <strong id="resPEClientes" class="text-lg">0</strong> clientes solo para cubrir la inversión de <strong id="resPEInversion">$0</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center mt-6 text-gray-500 text-sm">
+        Un simulador interactivo. Los campos de la izquierda son editables.
+    </footer>
+
+    <!-- 3. Lógica de JavaScript (Las "Fórmulas") -->
+    <script>
+        // Seleccionamos todos los campos de input y de resultados
+        const inputs = {
+            inversion: document.getElementById('inversion'),
+            cpm: document.getElementById('cpm'),
+            ctr: document.getElementById('ctr'),
+            tasaConvClickALead: document.getElementById('tasaConvClickALead'),
+            tasaLeadALlamada: document.getElementById('tasaLeadALlamada'),
+            tasaCierre: document.getElementById('tasaCierre'),
+            ingresoPorRegistro: document.getElementById('ingresoPorRegistro'),
+            mixRegistros1: document.getElementById('mixRegistros1'),
+            mixRegistros2: document.getElementById('mixRegistros2'),
+            mixRegistros3: document.getElementById('mixRegistros3')
+        };
+
+        const results = {
+            impresiones: document.getElementById('resImpresiones'),
+            clics: document.getElementById('resClics'),
+            leadsGenerados: document.getElementById('resLeadsGenerados'),
+            llamadasAgendadas: document.getElementById('resLlamadasAgendadas'),
+            clientesNuevos: document.getElementById('resClientesNuevos'),
+            resIngresoPromedio: document.getElementById('resIngresoPromedio'),
+            
+            cpc: document.getElementById('resCPC'),
+            cpl: document.getElementById('resCPL'),
+            cac: document.getElementById('resCAC'),
+
+            ingresosTotales: document.getElementById('resIngresosTotales'),
+            gananciaNeta: document.getElementById('resGananciaNeta'),
+            roi: document.getElementById('resROI'),
+            peClientes: document.getElementById('resPEClientes'),
+            peInversion: document.getElementById('resPEInversion'),
+            mixTotal: document.getElementById('mixTotal')
+        };
+
+        // Formateadores de números para Moneda y Porcentaje
+        const formatMoneda = (num) => {
+            return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(num);
+        };
+        const formatNumero = (num) => {
+            return new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 }).format(num);
+        };
+         const formatDecimal = (num) => {
+            return new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 }).format(num);
+        };
+        const formatPorcentaje = (num) => {
+            return new Intl.NumberFormat('es-AR', { style: 'percent', maximumFractionDigits: 1 }).format(num);
+        };
+
+        // La función principal que se ejecuta cada vez que cambia un input
+        function calcularPanoramas() {
+            // 1. Obtenemos los valores de los inputs
+            const inversion = parseFloat(inputs.inversion.value) || 0;
+            const cpm = parseFloat(inputs.cpm.value) || 0;
+            const ctr = parseFloat(inputs.ctr.value) / 100 || 0;
+            const tasaConvClickALead = parseFloat(inputs.tasaConvClickALead.value) / 100 || 0;
+            const tasaLeadALlamada = parseFloat(inputs.tasaLeadALlamada.value) / 100 || 0;
+            const tasaCierre = parseFloat(inputs.tasaCierre.value) / 100 || 0;
+            
+            const ingresoPorRegistro = parseFloat(inputs.ingresoPorRegistro.value) || 0;
+            const mix1 = parseFloat(inputs.mixRegistros1.value) / 100 || 0;
+            const mix2 = parseFloat(inputs.mixRegistros2.value) / 100 || 0;
+            const mix3 = parseFloat(inputs.mixRegistros3.value) / 100 || 0;
+
+            // 2. Calculamos el embudo de Ads
+            const impresiones = cpm > 0 ? (inversion / cpm) * 1000 : 0;
+            const clics = impresiones * ctr;
+            const leadsGenerados = clics * tasaConvClickALead;
+            const llamadasAgendadas = leadsGenerados * tasaLeadALlamada;
+            const clientesNuevos = llamadasAgendadas * tasaCierre;
+
+            // 3. Calculamos el ingreso promedio y los resultados financieros
+            const ingresoPromedio = (mix1 * 1 * ingresoPorRegistro) + 
+                                  (mix2 * 2 * ingresoPorRegistro) + 
+                                  (mix3 * 3 * ingresoPorRegistro);
+
+            const ingresosTotales = clientesNuevos * ingresoPromedio;
+            const gananciaNeta = ingresosTotales - inversion;
+            const roi = inversion > 0 ? gananciaNeta / inversion : 0;
+            
+            // 4. Calculamos el Punto de Equilibrio
+            const peClientes = ingresoPromedio > 0 ? inversion / ingresoPromedio : 0;
+
+            // 5. Calculamos las Métricas de Campaña (CPC, CPL, CAC)
+            const cpc = clics > 0 ? inversion / clics : 0;
+            const cpl = leadsGenerados > 0 ? inversion / leadsGenerados : 0;
+            const cac = clientesNuevos > 0 ? inversion / clientesNuevos : 0;
+
+
+            // 6. Actualizamos la interfaz (los resultados)
+            results.impresiones.textContent = formatNumero(impresiones);
+            results.clics.textContent = formatNumero(clics);
+            results.leadsGenerados.textContent = formatNumero(leadsGenerados);
+            results.llamadasAgendadas.textContent = formatNumero(llamadasAgendadas);
+            results.clientesNuevos.textContent = formatDecimal(clientesNuevos);
+            results.resIngresoPromedio.textContent = formatMoneda(ingresoPromedio);
+            
+            results.cpc.textContent = formatMoneda(cpc);
+            results.cpl.textContent = formatMoneda(cpl);
+            results.cac.textContent = formatMoneda(cac);
+
+            results.ingresosTotales.textContent = formatMoneda(ingresosTotales);
+            results.gananciaNeta.textContent = formatMoneda(gananciaNeta);
+            results.roi.textContent = formatPorcentaje(roi);
+
+            results.peClientes.textContent = formatDecimal(peClientes);
+            results.peInversion.textContent = formatMoneda(inversion);
+
+            // Feedback para el total del mix
+            const totalMix = (mix1 + mix2 + mix3) * 100;
+            results.mixTotal.textContent = `${formatDecimal(totalMix)}%`;
+            results.mixTotal.classList.remove('text-red-600', 'text-gray-600');
+            if (Math.abs(totalMix - 100) > 0.01) {
+                results.mixTotal.classList.add('text-red-600');
+            } else {
+                results.mixTotal.classList.add('text-gray-600');
+            }
+
+            // 7. Lógica de color para Ganancia y ROI
+            [results.gananciaNeta, results.roi].forEach(el => {
+                el.classList.remove('resultado-positivo', 'resultado-negativo');
+                if (gananciaNeta > 0) {
+                    el.classList.add('resultado-positivo');
+                } else if (gananciaNeta < 0) {
+                    el.classList.add('resultado-negativo');
+                }
+            });
+        }
+
+        // 8. Agregamos los "escuchadores" de eventos
+        Object.values(inputs).forEach(input => {
+            input.addEventListener('input', calcularPanoramas);
+        });
+
+        // 9. Calculamos los valores iniciales al cargar la página
+        calcularPanoramas();
+
+    </script>
+</body>
+</html>
